@@ -1,5 +1,3 @@
-
-
 import edu.uwm.cs251.Rational;
 import junit.framework.TestCase;
 
@@ -20,7 +18,7 @@ public class TestRational extends TestCase {
 	
 	
 	/// testAx: gcd tests
-	
+
 	public void testA0() {
 		assertEquals(3, Rational.gcd(0, 3));
 		assertEquals(42, Rational.gcd(-42, 0));
