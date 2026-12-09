@@ -64,7 +64,7 @@ public final class Rational implements Comparable<Rational> {
 	 * 
 	 */
 	public Rational(int m, int n) {
-		this((long)m, (long)n); // let the private constructor handle all the work.
+		this(m, (long)n); // let the private constructor handle all the work.
 	}
 
 	// Internal constructor so that intermediate computatiosn can get bigger than
@@ -140,11 +140,10 @@ public final class Rational implements Comparable<Rational> {
 
 	@Override
 	public boolean equals(Object x) {
-		if (!(x instanceof Rational)) {
+		if (!(x instanceof Rational r)) {
             return false;
         }
 
-        Rational r = (Rational) x;
         return num == r.num && den == r.den;
 	}
 
@@ -182,7 +181,7 @@ public final class Rational implements Comparable<Rational> {
      * @exception ArithmeticException if the negation cannot be represented
      */
 	public Rational neg() {
-        return new Rational(-(long) num, (long) den);
+        return new Rational(-(long) num, den);
 	}
 
     /**
@@ -211,6 +210,6 @@ public final class Rational implements Comparable<Rational> {
      * @exception ArithmeticException if the inverse cannot be represented
      */
 	public Rational inv() {
-		return new Rational((long) den, (long) num);
+		return new Rational(den, (long) num);
 	}
 }
